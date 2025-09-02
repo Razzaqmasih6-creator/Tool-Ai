@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online PDF Protector tool to secure your documents with encryption, password protection, and various security levels.">
+    <meta name="keywords" content="PDF protector, PDF security, encrypt PDF, password protect PDF, PDF tool">
+    <title>SecurePDF - Advanced PDF Protection Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(120deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .tool-section {
+            flex: 1 1 65%;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .ad-section {
+            flex: 1 1 30%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .ad-unit {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ad-unit p {
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .ad-placeholder {
+            width: 100%;
+            height: 250px;
+            background: #f8f9fa;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #999;
+            font-size: 1.1rem;
+        }
+
+        .upload-area {
+            border: 3px dashed #4b6cb7;
+            border-radius: 10px;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover {
+            background: #e9ecef;
+            border-color: #3a5795;
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: #4b6cb7;
+            margin-bottom: 15px;
+        }
+
+        .upload-area h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #4b6cb7;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #3a5795;
+            transform: translateY(-2px);
+        }
+
+        .protection-options {
+            margin: 30px 0;
+        }
+
+        .option-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4b6cb7;
+        }
+
+        .option-card h4 {
+            margin-bottom: 15px;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .slider-container {
+            margin: 15px 0;
+        }
+
+        .slider {
+            width: 100%;
+            height: 10px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: #ddd;
+            outline: none;
+            border-radius: 5px;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #4b6cb7;
+            cursor: pointer;
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .optimization-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .optimization-option {
+            flex: 1 1 200px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .optimization-option:hover {
+            background: #e9ecef;
+            border-color: #4b6cb7;
+        }
+
+        .optimization-option.selected {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .optimization-option i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-primary {
+            background: #4b6cb7;
+            flex: 1;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            flex: 1;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .feature {
+            flex: 1 1 300px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .feature i {
+            font-size: 2.5rem;
+            color: #4b6cb7;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .tool-section, .ad-section {
+                flex: 1 1 100%;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            header p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SecurePDF Protector</h1>
+            <p>Protect your PDF files with advanced encryption, password security, and customizable protection levels</p>
+        </header>
+
+        <div class="main-content">
+            <section class="tool-section">
+                <div class="upload-area">
+                    <i class="fas fa-file-pdf"></i>
+                    <h3>Upload your PDF file</h3>
+                    <p>Drag & drop your file here or</p>
+                    <button class="btn">Browse Files</button>
+                </div>
+
+                <div class="protection-options">
+                    <h3>PDF Protection Level</h3>
+                    <div class="option-card">
+                        <h4>Encryption Strength <span id="strength-value">128-bit</span></h4>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="3" value="2" class="slider" id="encryption-slider">
+                            <div class="slider-labels">
+                                <span>Basic (64-bit)</span>
+                                <span>Standard (128-bit)</span>
+                                <span>High (256-bit)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="option-card">
+                        <h4>Password Protection</h4>
+                        <p>Set a password to restrict access to your PDF</p>
+                        <input type="password" placeholder="Enter password" style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px;">
+                        <input type="password" placeholder="Confirm password" style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px;">
+                    </div>
+                </div>
+
+                <div class="optimization-options">
+                    <h3 style="width: 100%;">Optimization Options</h3>
+                    <div class="optimization-option selected">
+                        <i class="fas fa-bolt"></i>
+                        <h4>Fast Processing</h4>
+                        <p>Balance between speed and security</p>
+                    </div>
+                    <div class="optimization-option">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Maximum Security</h4>
+                        <p>Enhanced protection with longer processing</p>
+                    </div>
+                    <div class="optimization-option">
+                        <i class="fas fa-compress-arrows-alt"></i>
+                        <h4>Size Optimization</h4>
+                        <p>Reduce file size while protecting</p>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary">Protect PDF</button>
+                    <button class="btn btn-secondary">Cancel</button>
+                </div>
+            </section>
+
+            <section class="ad-section">
+                <div class="ad-unit">
+                    <p>Advertisement</p>
+                    <div class="ad-placeholder">
+                        Google AdSense Unit
+                    </div>
+                </div>
+                <div class="ad-unit">
+                    <p>Advertisement</p>
+                    <div class="ad-placeholder">
+                        Google AdSense Unit
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-lock"></i>
+                <h3>Bank-Level Encryption</h3>
+                <p>Protect your PDFs with AES encryption similar to financial institutions</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-cloud"></i>
+                <h3>Cloud-Based Processing</h3>
+                <p>No need to install software - process your files securely online</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Mobile Friendly</h3>
+                <p>Works perfectly on all devices - desktop, tablet, and mobile</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2023 SecurePDF Protector. All rights reserved.</p>
+            <p>Privacy Policy | Terms of Service | Contact Us</p>
+        </footer>
+    </div>
+
+    <script>
+        // Encryption strength slider functionality
+        const encryptionSlider = document.getElementById('encryption-slider');
+        const strengthValue = document.getElementById('strength-value');
+        
+        encryptionSlider.addEventListener('input', function() {
+            const values = ['Basic (64-bit)', 'Standard (128-bit)', 'High (256-bit)'];
+            strengthValue.textContent = values[this.value - 1];
+        });
+
+        // Optimization option selection
+        const optimizationOptions = document.querySelectorAll('.optimization-option');
+        
+        optimizationOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                optimizationOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // Simulate file upload functionality
+        const uploadArea = document.querySelector('.upload-area');
+        const browseBtn = uploadArea.querySelector('.btn');
+        
+        browseBtn.addEventListener('click', function() {
+            alert('File browser would open here in a real application');
+        });
+
+        // Drag and drop simulation
+        uploadArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.style.background = '#e9ecef';
+            this.style.borderColor = '#3a5795';
+        });
+
+        uploadArea.addEventListener('dragleave', function() {
+            this.style.background = '#f8f9fa';
+            this.style.borderColor = '#4b6cb7';
+        });
+
+        uploadArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.style.background = '#f8f9fa';
+            this.style.borderColor = '#4b6cb7';
+            alert('File would be processed in a real application');
+        });
+    </script>
+</body>
+</html>
